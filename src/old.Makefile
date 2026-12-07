@@ -8,9 +8,10 @@ SRC=\
 	EuropeanExchangeOption.c ExchangeExchangeOption.c Executive.c\
 	ExtendibleWriter.c ExtremeSpreadOption.c FixedStrikeLookback.c\
 	FloatingStrikeLookback.c ForEquOptInDomCur.c ForwardStartOption.c\
-	GapOption.c gbs.c gcarry.c gdelta.c\
-	GeometricAverageRateOption.c gfrench.c grho.c gtheta.c\
-	gvega.c ImpliedTrinominalTree.c JumpDiffusion.c LevyAsian.c\
+	GapOption.c gbs.c \
+	GeometricAverageRateOption.c \
+	delta.c carry.c theta.c french.c vega.c rho.c gamma.c \
+	 ImpliedTrinominalTree.c JumpDiffusion.c LevyAsian.c\
 	LookBarrier.c merton73.c MiltersenSwartz.c NewtonRaphson.c\
 	OptionsOnOptions.c OptionsOnTheMaxMin.c PartialFixedLB.c\
 	PartialFloatLB.c PartialTimeBarrier.c PartialTimeTwoAssetBarrier.c\
@@ -27,8 +28,8 @@ DISTNAME=metaoptions-0.0.1.tar.gz
 
 OBJ=$(subst .c,.o, $(SRC))
 TARGET=libmetaoptions.a
-#CFLAGS_BASE=-std=c89 -W -Wall -pedantic -ffast-math
-CFLAGS_BASE=-W -Wall -pedantic -ffast-math -Werror -ansi -Wmissing-prototypes
+CFLAGS_BASE=-std=c11 -W -Wall -pedantic -ffast-math -march=native -mtune=native -save-temps -masm=intel
+#CFLAGS_BASE=-W -Wall -pedantic -ffast-math -Werror -std=c11 -Wmissing-prototypes
 CFLAGS_DEBUG=-O0 -ggdb 
 CFLAGS_RELEASE=-O3 -DNDEBUG
 #CFLAGS=$(CFLAGS_BASE) $(CFLAGS_DEBUG)

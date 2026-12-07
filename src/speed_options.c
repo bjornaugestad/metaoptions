@@ -77,7 +77,7 @@ static double speed_ExtendibleWriter(void);
 static double speed_CashOrNothing(void);
 static double speed_TurnbullWakemanAsian(void);
 
-void die_if_nan(long double d)
+static void die_if_nan(long double d)
 {
     if(!is_sane(d)) {
         fprintf(stderr, "Crap, we got a NaN\n");
@@ -85,7 +85,7 @@ void die_if_nan(long double d)
     }
 }
 
-void report(const char* fn, clock_t start, clock_t stop, size_t niter)
+static void report(const char* fn, clock_t start, clock_t stop, size_t niter)
 {
     double duration = (1.0 * (stop - start)) / CLOCKS_PER_SEC;
     printf("%30s: %8zu calls in %.2f seconds, %8.0f calls/sec\n",
